@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSR Companion Dashboard</title>
+    <!-- Google Fonts: Outfit for titles, Inter for details -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- MD5 Library for Geohashing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <h1 class="sidebar-title">HSR COMPANION</h1>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-target="map">
+                    <span class="icon">🗺️</span> Interactive Map
+                </button>
+                <button class="nav-btn" data-target="planner">
+                    <span class="icon">📐</span> Resource Planner
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                v1.0.0 • GitHub Pages Ready
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="content-container">
+            
+            <!-- SECTION 1: DASHBOARD -->
+            <section id="dashboard" class="content-page active">
+                <div class="dashboard-grid">
+                    
+                    <!-- LEFT COLUMN: TIMERS -->
+                    <div class="card time-tracker-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Time Tracker</h2>
+                            <div class="select-wrapper">
+                                <select id="server-select">
+                                    <option value="Asia">Asia (UTC+8)</option>
+                                    <option value="America">America (UTC-5)</option>
+                                    <option value="Europe">Europe (UTC+1)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Core Reset Countdowns -->
+                        <div class="timers-grid">
+                            <div class="timer-item">
+                                <div class="timer-value" id="daily-timer">--:--:--</div>
+                                <div class="timer-label">Daily Reset</div>
+                            </div>
+                            <div class="timer-item">
+                                <div class="timer-value" id="weekly-timer">--d --:--:--</div>
+                                <div class="timer-label">Weekly Reset</div>
+                            </div>
+                            <div class="timer-item">
+                                <div class="timer-value" id="patch-timer">--d --:--:--</div>
+                                <div class="timer-label" id="patch-label">Patch Countdown</div>
+                            </div>
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <!-- Active End-Game Rotations -->
+                        <h3 class="section-subtitle">Active End-Game Rotations</h3>
+                        <div class="rotations-list" id="rotations-container">
+                            <!-- Rotations dynamically injected here -->
+                            <div class="loading-placeholder">Loading rotation cycles...</div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: RNG EXPEDITIONS -->
+                    <div class="card rng-card">
+                        <div class="card-header">
+                            <h2 class="card-title">Antigravity RNG Daily Explorer</h2>
+                        </div>
+                        
+                        <!-- Commission Result Card -->
+                        <div class="commission-box">
+                            <div class="box-label">TODAY'S EXPLORATION ZONE:</div>
+                            <div class="box-value" id="rng-zone">Loading...</div>
+                            <div class="box-subvalue" id="rng-world">Loading...</div>
+                        </div>
+
+                        <!-- Coordinates -->
+                        <div class="coords-box">
+                            <div class="coords-label">Computed Geohash Coordinates:</div>
+                            <div class="coords-value" id="rng-coords">00.000000 00.000000</div>
+                        </div>
+
+                        <!-- Form Parameters -->
+                        <div class="form-container">
+                            <div class="form-group">
+                                <label for="lat-input">Base Latitude:</label>
+                                <input type="number" id="lat-input" value="31.1687" step="0.0001">
+                            </div>
+                            <div class="form-group">
+                                <label for="lon-input">Base Longitude:</label>
+                                <input type="number" id="lon-input" value="121.3975" step="0.0001">
+                            </div>
+                            <div class="form-group">
+                                <label for="date-input">Calculation Date:</label>
+                                <input type="date" id="date-input">
+                            </div>
+                            <button class="btn btn-primary" id="btn-recalc">Re-calculate Zone</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 2: INTERACTIVE MAP OVERLAY -->
+            <section id="map" class="content-page">
+                <div class="map-hub-card card">
+                    <div class="map-hub-header">
+                        <div class="map-hub-icon">🗺️</div>
+                        <h2 class="map-hub-title">Honkai: Star Rail Interactive Maps</h2>
+                        <p class="map-hub-desc">
+                            Due to browser security policies (X-Frame-Options), official interactive maps cannot be embedded directly inside public web pages. Click below to launch the maps in a clean new tab:
+                        </p>
+                    </div>
+                    <div class="map-links-grid">
+                        <a href="https://act.hoyolab.com/sr/app/interactive-map/index.html" target="_blank" class="map-link-card">
+                            <div class="map-link-name">Official HoYoLAB Interactive Map</div>
+                            <div class="map-link-meta">Track chests, puzzles, warp trotters, and level guides directly on the official Mihoyo database.</div>
+                            <div class="map-link-btn">Launch Map ↗</div>
+                        </a>
+                        <a href="https://star-rail-map.appsample.com/" target="_blank" class="map-link-card community">
+                            <div class="map-link-name">AppSample Community Map</div>
+                            <div class="map-link-meta">Popular community-maintained tracking resource with comments, screenshot guides, and checkmarks.</div>
+                            <div class="map-link-btn">Launch Map ↗</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: RESOURCE PLANNER -->
+            <section id="planner" class="content-page">
+                <div class="planner-grid">
+                    
+                    <!-- INPUTS COLUMN -->
+                    <div class="card planner-inputs-card">
+                        <h2 class="card-title">Resource Configuration</h2>
+                        <div class="form-container">
+                            <div class="form-group">
+                                <label for="planner-rarity">Character Rarity:</label>
+                                <div class="select-wrapper">
+                                    <select id="planner-rarity">
+                                        <option value="5">5-Star Character</option>
+                                        <option value="4">4-Star Character</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="planner-start">Current Level:</label>
+                                <input type="number" id="planner-start" value="1" min="1" max="80">
+                            </div>
+                            <div class="form-group">
+                                <label for="planner-target">Target Level:</label>
+                                <input type="number" id="planner-target" value="80" min="1" max="80">
+                            </div>
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="planner-ascend" checked>
+                                <label for="planner-ascend">Include Ascension Materials</label>
+                            </div>
+                            <div class="form-group">
+                                <div class="slider-header">
+                                    <label for="planner-traces">Trace Target Max %:</label>
+                                    <span class="slider-badge" id="traces-percent-badge">50%</span>
+                                </div>
+                                <input type="range" id="planner-traces" min="0" max="100" value="50">
+                                <div class="slider-description" id="traces-desc">Avg Traces Level 6-8</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RESULTS COLUMN -->
+                    <div class="card planner-results-card">
+                        <h2 class="card-title">Required Resources</h2>
+                        
+                        <!-- Resource Quantities Grid -->
+                        <div class="resource-requirements-list">
+                            <div class="resource-item">
+                                <span class="res-icon">📕</span>
+                                <div class="res-details">
+                                    <div class="res-label">XP Guides Needed:</div>
+                                    <div class="res-val" id="res-xp">0 Traveler's Guides</div>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <span class="res-icon">🛡️</span>
+                                <div class="res-details">
+                                    <div class="res-label">Boss Materials Needed:</div>
+                                    <div class="res-val" id="res-boss">0 Stagnant Shadow Mats</div>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <span class="res-icon">🪙</span>
+                                <div class="res-details">
+                                    <div class="res-label">Credits Needed:</div>
+                                    <div class="res-val" id="res-credits">0 Credits</div>
+                                </div>
+                            </div>
+                            <div class="resource-item">
+                                <span class="res-icon">🧪</span>
+                                <div class="res-details">
+                                    <div class="res-label">Trace Materials Needed:</div>
+                                    <div class="res-val" id="res-traces">Green: 0 | Blue: 0 | Purple: 0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <!-- Stamina Estimates Box -->
+                        <div class="stamina-budget-box">
+                            <div class="budget-label">ESTIMATED FARMING BUDGET:</div>
+                            <div class="budget-value" id="budget-tp">0.0 Trailblaze Power</div>
+                            <div class="budget-subvalue" id="budget-days">0.0 Days of Natural Regen</div>
+                            
+                            <div class="budget-breakdown" id="budget-breakdown">
+                                <!-- Breakdown injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
