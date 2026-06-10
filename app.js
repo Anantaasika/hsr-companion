@@ -6,6 +6,8 @@
 // TAB NAVIGATION LOGIC
 // ---------------------------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
+    // Penjelasan: Event listener DOMContentLoaded dipicu setelah seluruh dokumen HTML dimuat dan diurai sepenuhnya oleh browser tanpa menunggu resource gambar dan stylesheet selesai diunduh. Fungsi ini digunakan untuk memulai persiapan navigasi menu tab dan memicu fungsi setup awal modul.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event
     const navButtons = document.querySelectorAll(".nav-btn");
     const pages = document.querySelectorAll(".content-page");
 
@@ -46,6 +48,8 @@ const ANCHOR_PATCH_UTC = Date.UTC(2024, 5, 19, 3, 0, 0);
 let currentServer = "Asia";
 
 function initTimeTracker() {
+    // Penjelasan: Fungsi inisialisasi awal untuk modul pelacakan waktu (Time Tracker). Fungsi ini mengikat event listener perubahan pilihan wilayah server pada dropdown server-select serta menjadwalkan interval pembaruan timer setiap 1 detik.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
     const serverSelect = document.getElementById("server-select");
     serverSelect.addEventListener("change", (e) => {
         currentServer = e.target.value;
@@ -58,6 +62,8 @@ function initTimeTracker() {
 }
 
 function updateTimers() {
+    // Penjelasan: Fungsi utama yang berjalan secara berulang setiap detik untuk menghitung sisa waktu mundur menuju Daily Reset, Weekly Reset, rilis Patch HSR, serta menghitung dan menyusun daftar konten end-game (Memory of Chaos, Pure Fiction, Apocalyptic Shadow) yang sedang aktif di server.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date
     const now = new Date();
     const nowUtcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
     const serverOffset = SERVER_OFFSETS[currentServer];
@@ -155,6 +161,8 @@ function updateTimers() {
 }
 
 function formatTimeMs(ms) {
+    // Penjelasan: Mengubah besaran interval waktu berformat milidetik menjadi representasi string berformat hari, jam, menit, dan detik (contoh: "3d 04:12:30" atau "04:12:30") lengkap dengan padding nol di depan angka satu digit.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart
     if (ms < 0) return "00:00:00";
     const totalSecs = Math.floor(ms / 1000);
     const days = Math.floor(totalSecs / 86400);
@@ -222,6 +230,8 @@ const HSR_ZONES = [
 
 // Cyrb128 string hashing function to generate a 32-bit integer seed
 function cyrb128(str) {
+    // Penjelasan: Algoritma hash string 128-bit yang efisien untuk mengonversi string koordinat geohash acak menjadi seed angka berupa array integer 32-bit yang nantinya akan disuplai sebagai dasar pengacakan deterministik zona wilayah.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/imul
     let h1 = 1779033703, h2 = 3024733165, h3 = 3362453659, h4 = 50249495;
     for (let i = 0, k; i < str.length; i++) {
         k = str.charCodeAt(i);
@@ -239,6 +249,8 @@ function cyrb128(str) {
 
 // Mulberry32 seedable pseudo-random generator
 function mulberry32(a) {
+    // Penjelasan: Generator angka acak semu (PRNG) 32-bit berbasis seed numerik. Fungsi ini mengembalikan fungsi generator lain yang setiap kali dipanggil akan menghasilkan nilai desimal acak yang terdistribusi seragam antara 0 dan 1.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/random
     return function() {
       let t = a += 0x6D2B79F5;
       t = Math.imul(t ^ (t >>> 15), t | 1);
@@ -248,6 +260,8 @@ function mulberry32(a) {
 }
 
 function initRNG() {
+    // Penjelasan: Inisialisasi awal modul Geohashing RNG. Fungsi ini mengatur nilai tanggal default ke hari ini dalam format YYYY-MM-DD pada input tanggal, mendaftarkan event listener click pada tombol recalc, dan memicu kalkulasi perdana.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
     // Set default date input to today
     const today = new Date().toISOString().split("T")[0];
     document.getElementById("date-input").value = today;
@@ -259,6 +273,8 @@ function initRNG() {
 }
 
 function calculateRNG() {
+    // Penjelasan: Menjalankan penghitungan koordinat geohash harian sesuai standar geohashing XKCD. Memanfaatkan MD5 untuk hashing string parameter tanggal dan nilai saham Dow Jones buatan, serta mengonversi pecahan heksadesimal presisi tinggi menggunakan kelas BigInt.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
     const lat = parseFloat(document.getElementById("lat-input").value) || 31.1687;
     const lon = parseFloat(document.getElementById("lon-input").value) || 121.3975;
     const dateStr = document.getElementById("date-input").value;
@@ -342,6 +358,8 @@ const TRACE_MAX_5STAR = { green: 18, blue: 69, purple: 139 };
 const TRACE_MAX_4STAR = { green: 12, blue: 54, purple: 105 };
 
 function initPlanner() {
+    // Penjelasan: Inisialisasi modul perencanaan material karakter (Resource Planner). Mengumpulkan daftar elemen input formulir konseptual lalu mendaftarkan event listener input untuk memicu pembaruan kalkulasi material secara instan.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event
     const inputs = [
         "planner-rarity", "planner-start", "planner-target", 
         "planner-ascend", "planner-traces"
@@ -355,6 +373,8 @@ function initPlanner() {
 }
 
 function updatePlanner() {
+    // Penjelasan: Fungsi kalkulator utama untuk menghitung akumulasi total kebutuhan EXP Guides, material boss Stagnant Shadow, Credits, dan material Traces (Hijau/Biru/Ungu), lalu mengonversinya menjadi estimasi total kebutuhan stamina game (Trailblaze Power) beserta durasi pemulihan stamina.
+    // Referensi: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math
     const is5Star = document.getElementById("planner-rarity").value === "5";
     let startLvl = parseInt(document.getElementById("planner-start").value) || 1;
     let targetLvl = parseInt(document.getElementById("planner-target").value) || 80;

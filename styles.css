@@ -4,6 +4,10 @@
 
 /* CSS Variables for design tokens */
 :root {
+    /*
+      // Penjelasan: CSS Custom Properties (Variables) mendefinisikan sekumpulan variabel warna (warna latar belakang gelap premium, warna teks primer dan sekunder, serta efek pendaran glow HSR) agar dapat digunakan kembali secara konsisten di seluruh elemen CSS.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties
+    */
     --bg-darker: #07080b;
     --bg-dark: #0b0c10;
     --bg-card: rgba(22, 24, 34, 0.7);
@@ -25,12 +29,20 @@
 
 /* Reset and Globals */
 * {
+    /*
+      // Penjelasan: Reset universal selector (*) yang menargetkan seluruh elemen HTML untuk mengatur margin dan padding menjadi 0, serta menerapkan box-sizing: border-box agar padding dan border tidak menambah ukuran lebar fisik elemen.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing
+    */
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
+    /*
+      // Penjelasan: Mengatur warna latar belakang gelap utama, membatasi tinggi aplikasi tepat 100vh tanpa scroll bar body, serta menggambar background gradient radial bercahaya cyan dan emas pada sudut halaman untuk kesan premium.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/background-image
+    */
     background-color: var(--bg-dark);
     color: var(--text-primary);
     font-family: 'Inter', -apple-system, sans-serif;
@@ -41,6 +53,10 @@ body {
 }
 
 .app-container {
+    /*
+      // Penjelasan: Mengatur kontainer pembungkus utama aplikasi menggunakan tata letak CSS Flexbox dengan lebar 100vw dan tinggi 100vh untuk menyelaraskan sidebar menu dan panel isi secara horizontal side-by-side.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout
+    */
     display: flex;
     width: 100vw;
     height: 100vh;
@@ -50,6 +66,10 @@ body {
    SIDEBAR NAVIGATION
    ========================================================================= */
 .sidebar {
+    /*
+      // Penjelasan: Mengatur sidebar menu navigasi samping dengan lebar tetap 250px, latar belakang gelap, flexbox layout dengan flex-direction kolum, serta flex-shrink 0 agar lebar sidebar tetap stabil dan tidak mengecil.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/flex-shrink
+    */
     width: 250px;
     background-color: var(--bg-sidebar);
     border-right: 1px solid var(--border-color);
@@ -158,12 +178,20 @@ body {
 }
 
 @keyframes fadeIn {
+    /*
+      // Penjelasan: Menentukan urutan langkah animasi transisi (keyframes) bernama fadeIn yang memulai elemen dari kondisi transparan (opacity 0) dan tergeser sedikit ke bawah (translateY 5px) menuju kondisi normal agar transisi halaman terasa halus.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes
+    */
     from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 /* Cards & Glassmorphism */
 .card {
+    /*
+      // Penjelasan: Merender kontainer bermodel kartu glassmorphism premium dengan latar belakang semi-transparan, garis tepi tipis, sudut membulat 16px, efek blur pada latar belakang elemen di belakangnya (backdrop-filter), dan efek drop shadow.
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter
+    */
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 16px;
@@ -216,6 +244,10 @@ body {
    DASHBOARD TIMERS PAGE
    ========================================================================= */
 .dashboard-grid {
+    /*
+      // Penjelasan: Membagi tata letak halaman utama dashboard menjadi dua bagian kolom menggunakan CSS Grid Layout dengan perbandingan rasio lebar 1.2 untuk kolom kiri (Time Tracker) dan 0.8 untuk kolom kanan (RNG Explorer).
+      // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout
+    */
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
     gap: 24px;
@@ -224,6 +256,10 @@ body {
 
 @media (max-width: 1024px) {
     .dashboard-grid {
+        /*
+          // Penjelasan: Media query responsif yang akan aktif apabila layar perangkat memiliki lebar maksimal 1024px (seperti tablet atau ponsel), yang bertugas mengubah grid dashboard menjadi 1 kolom penuh ke bawah agar konten mudah dibaca.
+          // Referensi: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Media_Queries/Using_media_queries
+        */
         grid-template-columns: 1fr;
     }
 }

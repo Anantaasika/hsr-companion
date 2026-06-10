@@ -1,20 +1,50 @@
+<!-- 
+  [DOKUMENTASI - DOCTYPE & HTML ROOT]
+  Mengidentifikasi dan mendeklarasikan jenis tipe dokumen sebagai HTML5 agar web browser merender halaman secara standar tanpa memasuki quirks-mode, serta mendefinisikan bahasa utama isi dokumen (English) melalui atribut lang="en" untuk pembaca layar (screen reader) dan mesin pencarian.
+  Referensi: https://developer.mozilla.org/en-US/docs/Glossary/Doctype 
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- 
+      [DOKUMENTASI - CHARSET & VIEWPORT]
+      Mengonfigurasi pengodean karakter dokumen menjadi UTF-8 agar browser dapat menampilkan semua karakter teks (termasuk simbol dan emoji) dengan benar, serta mengatur area pandang (viewport) agar skala tampilan aplikasi web menyesuaikan lebar perangkat secara dinamis pada perangkat seluler (responsive mobile-friendly).
+      Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HSR Companion Dashboard</title>
-    <!-- Google Fonts: Outfit for titles, Inter for details -->
+    <!-- 
+      [DOKUMENTASI - PRECONNECT & FONTS]
+      Menghubungkan browser lebih awal ke server eksternal Google Fonts (fonts.googleapis.com dan fonts.gstatic.com) untuk menghemat waktu jabat tangan koneksi (DNS lookup & TLS handshake), kemudian mengunduh font Outfit (untuk judul) dan Inter (untuk teks isi) dengan bobot ketebalan yang spesifik.
+      Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preconnect
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- 
+      [DOKUMENTASI - LINK STYLESHEET]
+      Menautkan file stylesheet eksternal bernama styles.css ke dalam dokumen HTML untuk mengatur seluruh tata letak visual, warna, efek glassmorphism, animasi transisi, serta responsivitas antarmuka dashboard HSR.
+      Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link
+    -->
     <link rel="stylesheet" href="styles.css">
-    <!-- MD5 Library for Geohashing -->
+    <!-- 
+      [DOKUMENTASI - EXTERNAL SCRIPT]
+      Memuat berkas skrip pustaka eksternal (Blueimp MD5) dari CDN secara sinkron sebelum skrip aplikasi utama berjalan, yang berfungsi untuk menghitung nilai enkripsi MD5 (hash) string tanggal pada modul perhitungan algoritma Geohashing.
+      Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script
+    -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- SIDEBAR NAVIGATION -->
+        <!-- 
+          === GONG: UTAMA - SIDEBAR NAVIGATION ===
+          [DOKUMENTASI - ASIDE & NAV]
+          Elemen tag <aside> bertindak sebagai wadah menu navigasi samping halaman. Di dalamnya terdapat tag <nav> yang membungkus kumpulan tombol navigasi untuk mengontrol perpindahan halaman (SPA) secara interaktif dengan mengubah status aktif tombol menggunakan JavaScript.
+          Referensi: 
+          - aside: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside
+          - nav: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
+        -->
         <aside class="sidebar">
             <h1 class="sidebar-title">HSR COMPANION</h1>
             <nav class="nav-menu">
@@ -33,10 +63,20 @@
             </div>
         </aside>
 
-        <!-- MAIN CONTENT AREA -->
+        <!-- 
+          === GONG: UTAMA - MAIN CONTENT AREA ===
+          [DOKUMENTASI - MAIN CONTAINER]
+          Elemen kontainer <main> mendefinisikan area tempat konten utama aplikasi disajikan. Di sinilah seluruh halaman dinamis (Dashboard, Map Hub, Resource Planner) ditumpuk dan ditampilkan secara bergantian sesuai dengan tab navigasi menu yang diaktifkan pengguna.
+          Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main
+        -->
         <main class="content-container">
             
-            <!-- SECTION 1: DASHBOARD -->
+            <!-- 
+              === GONG: UTAMA - DASHBOARD SECTION ===
+              [DOKUMENTASI - SECTION]
+              Menggunakan elemen tag <section> khusus dengan id="dashboard" untuk mengelompokkan area Dashboard (Time Tracker dan RNG Explorer) dan memisahkannya secara visual dan logis dari menu Map Hub atau Resource Planner.
+              Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
+            -->
             <section id="dashboard" class="content-page active">
                 <div class="dashboard-grid">
                     
@@ -44,6 +84,11 @@
                     <div class="card time-tracker-card">
                         <div class="card-header">
                             <h2 class="card-title">Time Tracker</h2>
+                            <!-- 
+                              [DOKUMENTASI - SELECT OPTION]
+                              Elemen tag <select> bersama dengan beberapa elemen <option> digunakan untuk membuat menu pilihan dropdown dinamis yang memungkinkan pemain memilih wilayah server game HSR (Asia, America, atau Europe) guna menyesuaikan sisa waktu reset harian/mingguan game secara presisi.
+                              Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
+                            -->
                             <div class="select-wrapper">
                                 <select id="server-select">
                                     <option value="Asia">Asia (UTC+8)</option>
@@ -99,6 +144,14 @@
                         </div>
 
                         <!-- Form Parameters -->
+                        <!-- 
+                          [DOKUMENTASI - INPUT CONTROLS]
+                          Sekumpulan kontrol formulir input menggunakan tag <label> untuk deskripsi teks dan tag <input> tipe number (mengambil angka desimal koordinat GPS dasar dengan presisi tinggi) serta tipe date (kalender picker bawaan browser) untuk menerima input parameter perhitungan Geohashing.
+                          Referensi: 
+                          - Input Number: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number
+                          - Input Date: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
+                          - Label: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label
+                        -->
                         <div class="form-container">
                             <div class="form-group">
                                 <label for="lat-input">Base Latitude:</label>
@@ -119,7 +172,12 @@
                 </div>
             </section>
 
-            <!-- SECTION 2: INTERACTIVE MAP OVERLAY -->
+            <!-- 
+              === GONG: UTAMA - INTERACTIVE MAP HUB SECTION ===
+              [DOKUMENTASI - HYPERLINKS & NEW TAB]
+              Menggunakan elemen tag <a> (anchor) yang dihias sebagai tombol dengan atribut target="_blank" untuk membuka tautan peta eksternal (resmi HoYoLAB atau komunitas AppSample) pada tab browser baru secara aman, serta menyematkan atribut rel="noopener" guna melindungi privasi jendela asal dan mengoptimalkan performa.
+              Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
+            -->
             <section id="map" class="content-page">
                 <div class="map-hub-card card">
                     <div class="map-hub-header">
@@ -130,12 +188,12 @@
                         </p>
                     </div>
                     <div class="map-links-grid">
-                        <a href="https://act.hoyolab.com/sr/app/interactive-map/index.html" target="_blank" class="map-link-card">
+                        <a href="https://act.hoyolab.com/sr/app/interactive-map/index.html" target="_blank" rel="noopener" class="map-link-card">
                             <div class="map-link-name">Official HoYoLAB Interactive Map</div>
                             <div class="map-link-meta">Track chests, puzzles, warp trotters, and level guides directly on the official Mihoyo database.</div>
                             <div class="map-link-btn">Launch Map ↗</div>
                         </a>
-                        <a href="https://star-rail-map.appsample.com/" target="_blank" class="map-link-card community">
+                        <a href="https://star-rail-map.appsample.com/" target="_blank" rel="noopener" class="map-link-card community">
                             <div class="map-link-name">AppSample Community Map</div>
                             <div class="map-link-meta">Popular community-maintained tracking resource with comments, screenshot guides, and checkmarks.</div>
                             <div class="map-link-btn">Launch Map ↗</div>
@@ -144,7 +202,14 @@
                 </div>
             </section>
 
-            <!-- SECTION 3: RESOURCE PLANNER -->
+            <!-- 
+              === GONG: UTAMA - RESOURCE PLANNER SECTION ===
+              [DOKUMENTASI - INPUT SLIDER & CHECKBOX]
+              Mendefinisikan elemen formulir untuk kalkulator perencanaan sumber daya karakter, yang menggunakan elemen <input type="checkbox"> (untuk menyertakan/mengecualikan material ascension level) dan <input type="range"> (slider pengatur persentase target peningkatan Traces dari 0% hingga 100%).
+              Referensi:
+              - Input Checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
+              - Input Range (Slider): https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range
+            -->
             <section id="planner" class="content-page">
                 <div class="planner-grid">
                     
@@ -240,6 +305,11 @@
         </main>
     </div>
     
+    <!-- 
+      [DOKUMENTASI - JAVASCRIPT LINK]
+      Menyisipkan file JavaScript lokal utama bernama app.js sebelum tag penutup <body> agar browser dapat merender seluruh struktur halaman HTML (DOM) secara utuh terlebih dahulu sebelum mengeksekusi logika interaktif, kalkulasi matematika, dan pembaruan timer.
+      Referensi: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script
+    -->
     <script src="app.js"></script>
 </body>
 </html>
